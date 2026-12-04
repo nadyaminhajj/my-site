@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beats, Trails & Street Eats | Music, Sports & Food</title>
+
+  <!-- Google Fonts: Fraunces (warm retro display serif) & Space Grotesk (crisp geometric sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RISOGRAPH PALETTE
+       ========================================================================== */
+    :root {
+      --paper-cream: #F5EFE0;
+      --paper-cream-dark: #EBE2CD;
+      --ink-navy: #18233A;
+      --ink-coral: #E55B3C;
+      --ink-coral-light: #F27D63;
+      --white-card: #FAF6EC;
+
+      --border-thick: 3px solid var(--ink-navy);
+      --border-thin: 2px solid var(--ink-navy);
+      --shadow-hard: 6px 6px 0px var(--ink-navy);
+      --shadow-hard-coral: 6px 6px 0px var(--ink-coral);
+      --shadow-hard-sm: 4px 4px 0px var(--ink-navy);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--paper-cream);
+      color: var(--ink-navy);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      /* Subtle risograph grain & halftone dot texture */
+      background-image: radial-gradient(rgba(24, 35, 58, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT UTILITIES & TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      width: 92%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: var(--border-thin);
+      background-color: var(--white-card);
+      margin-bottom: 0.9rem;
+    }
+
+    .eyebrow--coral {
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(245, 239, 224, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--border-thick);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--ink-navy);
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--ink-coral);
+      border: 2px solid var(--ink-navy);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+      border-color: var(--ink-navy);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink-navy);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-copy h1 span {
+      color: var(--ink-coral);
+      font-style: italic;
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: rgba(24, 35, 58, 0.88);
+      margin-bottom: 1.6rem;
+      max-width: 52ch;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: var(--radius-pill);
+      border: var(--border-thick);
+      background-color: var(--white-card);
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .pill-btn--primary {
+      background-color: var(--ink-navy);
+      color: var(--paper-cream);
+    }
+
+    .pill-btn--primary:hover {
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+    }
+
+    .art-frame {
+      background-color: var(--white-card);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      box-shadow: var(--shadow-hard);
+      position: relative;
+    }
+
+    .art-frame img {
+      width: 100%;
+      border-radius: calc(var(--radius-lg) - 6px);
+      border: var(--border-thin);
+      object-fit: cover;
+    }
+
+    .art-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.4rem 0.15rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(24, 35, 58, 0.8);
+    }
+
+    /* ==========================================================================
+       6. MASCOT WELCOME STRIP
+       ========================================================================== */
+    .mascot-strip {
+      margin: 1.5rem 0 3.5rem;
+    }
+
+    .mascot-card {
+      background-color: var(--white-card);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard);
+      padding: 1.75rem 2rem;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .mascot-avatar {
+      width: 170px;
+      height: 170px;
+      border-radius: var(--radius-md);
+      border: var(--border-thick);
+      overflow: hidden;
+      background-color: var(--paper-cream);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .mascot-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mascot-bio h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .mascot-bio p {
+      font-size: 1rem;
+      color: rgba(24, 35, 58, 0.9);
+      margin-bottom: 0.9rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mini-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--paper-cream);
+      border: var(--border-thin);
+    }
+
+    /* ==========================================================================
+       7. CORE INTERESTS GRID (MUSIC, SPORTS, FOOD)
+       ========================================================================== */
+    .interests-section {
+      padding: 1rem 0 4rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+
+    .interest-card {
+      background-color: var(--white-card);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .interest-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--ink-navy);
+    }
+
+    .card-icon-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: var(--border-thick);
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.2rem;
+      box-shadow: 3px 3px 0 var(--ink-navy);
+    }
+
+    .card-icon-badge--navy {
+      background-color: var(--ink-navy);
+      color: var(--paper-cream);
+    }
+
+    .interest-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .interest-card p {
+      font-size: 0.96rem;
+      color: rgba(24, 35, 58, 0.88);
+      margin-bottom: 1.35rem;
+    }
+
+    /* Custom Sub-Widgets Inside Each Interest Card */
+    .zine-box {
+      background-color: var(--paper-cream);
+      border: var(--border-thin);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-top: auto;
+    }
+
+    .zine-box-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-coral);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Music Tracklist */
+    .track-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed rgba(24, 35, 58, 0.3);
+    }
+
+    .track-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .track-name {
+      font-weight: 700;
+    }
+
+    .track-time {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--white-card);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--ink-navy);
+    }
+
+    /* Sports Gear / Session Stats */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .stat-pill {
+      background-color: var(--white-card);
+      border: 1.5px solid var(--ink-navy);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--ink-coral);
+    }
+
+    .stat-pill span {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Food Menu List */
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+    }
+
+    .menu-dots {
+      flex: 1;
+      border-bottom: 2px dotted rgba(24, 35, 58, 0.4);
+    }
+
+    .menu-badge {
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--ink-navy);
+      background-color: rgba(229, 91, 60, 0.2);
+      padding: 0.1rem 0.5rem;
+      border-radius: 99px;
+    }
+
+    /* ==========================================================================
+       8. GOLDEN HOUR PANORAMA FEATURE
+       ========================================================================== */
+    .panorama-section {
+      padding: 1rem 0 4.5rem;
+    }
+
+    .panorama-card {
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard);
+      padding: 2rem;
+    }
+
+    .panorama-image-wrap {
+      background-color: var(--paper-cream);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .panorama-image-wrap img {
+      width: 100%;
+      border-radius: 8px;
+      border: var(--border-thin);
+    }
+
+    .panorama-content {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .panorama-content h2 {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      color: var(--paper-cream);
+      margin-bottom: 0.75rem;
+    }
+
+    .panorama-content p {
+      font-size: 1.02rem;
+      color: rgba(245, 239, 224, 0.95);
+    }
+
+    .itinerary-steps {
+      background-color: var(--paper-cream);
+      color: var(--ink-navy);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-hard-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .step-time {
+      font-weight: 700;
+      font-size: 0.78rem;
+      background-color: var(--ink-navy);
+      color: var(--paper-cream);
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      margin-top: 0.15rem;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .step-text span {
+      font-size: 0.85rem;
+      color: rgba(24, 35, 58, 0.82);
+    }
+
+    /* ==========================================================================
+       9. DARK NAVY FOOTER & MASCOT SIGN-UP
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ink-navy);
+      color: var(--paper-cream);
+      border-top: var(--border-thick);
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 200px 1.2fr 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 2px dashed rgba(245, 239, 224, 0.22);
+    }
+
+    .footer-mascot {
+      width: 200px;
+      height: 200px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--ink-coral);
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--ink-coral);
+      background-color: var(--ink-navy);
+    }
+
+    .footer-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer-cta h2 {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--paper-cream);
+    }
+
+    .footer-cta p {
+      color: rgba(245, 239, 224, 0.85);
+      margin-bottom: 1.25rem;
+      max-width: 44ch;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .signup-input {
+      flex: 1 1 210px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--paper-cream);
+      background-color: rgba(245, 239, 224, 0.1);
+      color: var(--paper-cream);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .signup-input::placeholder {
+      color: rgba(245, 239, 224, 0.6);
+    }
+
+    .signup-input:focus {
+      outline: none;
+      border-color: var(--ink-coral);
+      background-color: rgba(245, 239, 224, 0.16);
+    }
+
+    .signup-btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--paper-cream);
+      background-color: var(--ink-coral);
+      color: var(--paper-cream);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: var(--ink-coral-light);
+      transform: translateY(-2px);
+    }
+
+    .form-feedback {
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--ink-coral-light);
+      font-weight: 600;
+      margin-top: 0.3rem;
+      min-height: 1.2em;
+    }
+
+    .footer-links-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink-coral);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links-list a {
+      color: rgba(245, 239, 224, 0.88);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links-list a:hover {
+      color: var(--ink-coral);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: rgba(245, 239, 224, 0.7);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .interests-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panorama-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 160px 1fr;
+      }
+
+      .footer-links-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mascot-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 1.5rem;
+      }
+
+      .tag-row {
+        justify-content: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .signup-form {
+        justify-content: center;
+      }
+
+      .panorama-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand-logo" aria-label="Beats, Trails & Street Eats Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Beats, Trails &amp; Street Eats</span>
+      </a>
+
+      <nav aria-label="Primary sections">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#music">Music</a></li>
+          <li><a href="#sports">Sports</a></li>
+          <li><a href="#food">Food</a></li>
+          <li><a href="#vibe">Golden Hour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow--coral">Issue No. 01 &bull; Valley Zine</span>
+          <h1 class="display-title">
+            Beats, Trails &amp; <span>Street Eats.</span>
+          </h1>
+          <p class="hero-lead">
+            A personal field guide to the three things that make any weekend unforgettable:
+            open-air acoustic sessions, dusty bike trails &amp; skateparks, and hot food-truck
+            bites shared under a coral sunset.
+          </p>
+
+          <div class="pill-group">
+            <a href="#music" class="pill-btn pill-btn--primary">
+              <!-- Music Note SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              Explore Music
+            </a>
+            <a href="#sports" class="pill-btn">
+              <!-- Lightning / Motion SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              Hit the Trails
+            </a>
+            <a href="#food" class="pill-btn">
+              <!-- Utensils / Picnic SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              Grab a Bite
+            </a>
+          </div>
+        </div>
+
+        <figure class="art-frame">
+          <img
+            src="Cat_overlooking_landscape_with_i…_a264d49f.jpg"
+            alt="Retro risograph illustration of a tabby cat sitting beside an acoustic guitar, picnic basket, skateboard, and soccer ball overlooking a valley with an outdoor concert, cyclists, skatepark, and food trucks."
+          />
+          <figcaption class="art-caption">
+            <span>FIG 01. VALLEY OVERLOOK AT DUSK</span>
+            <span>MUSIC &bull; SPORTS &bull; FOOD</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MASCOT WELCOME / ABOUT STRIP
+         ====================================================================== -->
+    <section id="about" class="mascot-strip">
+      <div class="container">
+        <div class="mascot-card">
+          <div class="mascot-avatar">
+            <img
+              src="Cat_mascot_character_standing_08bf9d93.jpg"
+              alt="Waving tuxedo cat mascot wearing a navy neckerchief on cream paper."
+            />
+          </div>
+          <div class="mascot-bio">
+            <span class="eyebrow">Welcome to My Corner</span>
+            <h2>Hey there! Grab a blanket and pull up a crate.</h2>
+            <p>
+              Whether I’m learning a new fingerpicking riff under an oak tree, carving lines at
+              the local concrete bowl, or hunting down the crispiest street tacos after a pickup
+              soccer match, this page collects the sounds, moves, and flavors I keep coming back to.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">6-String Acoustic</span>
+              <span class="mini-tag">5-a-Side Turf</span>
+              <span class="mini-tag">Ridge Singletrack</span>
+              <span class="mini-tag">Sourdough Picnics</span>
+              <span class="mini-tag">Food Truck Hopping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         THREE CORE INTERESTS: MUSIC, SPORTS, FOOD
+         ====================================================================== -->
+    <section class="interests-section" aria-label="Core Interests">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow--coral">The Triple Bill</span>
+          <h2 class="display-title">Three Passions, One Rhythm</h2>
+          <p>
+            Good days always seem to follow the same formula: get moving outdoors, refuel with
+            something handmade, and let a great soundtrack carry the evening.
+          </p>
+        </div>
+
+        <div class="interests-grid">
+          <!-- CARD 1: MUSIC -->
+          <article id="music" class="interest-card">
+            <div>
+              <div class="card-icon-badge" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <span class="eyebrow">01 &bull; Sound &amp; Groove</span>
+              <h3>Acoustic &amp; Indie Sessions</h3>
+              <p>
+                Nothing beats an unplugged dreadnought guitar leaning against a tree trunk or a
+                small festival stage echoing across the hills. I love warm analog vinyl, indie folk
+                harmonies, and laid-back lo-fi beats that turn any hill into an amphitheater.
+              </p>
+            </div>
+
+            <div class="zine-box">
+              <div class="zine-box-title">
+                <span>Now Spinning &bull; Valley Mix</span>
+                <span>SIDE A</span>
+              </div>
+              <ul class="track-list">
+                <li class="track-item">
+                  <span class="track-name">01. Oak Tree Capo</span>
+                  <span class="track-time">3:24</span>
+                </li>
+                <li class="track-item">
+                  <span class="track-name">02. Riverbend Amp</span>
+                  <span class="track-time">4:12</span>
+                </li>
+                <li class="track-item">
+                  <span class="track-name">03. Coral Horizon (Live)</span>
+                  <span class="track-time">3:51</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CARD 2: SPORTS -->
+          <article id="sports" class="interest-card">
+            <div>
+              <div class="card-icon-badge card-icon-badge--navy" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="12 7 16.5 10.5 14.8 16 9.2 16 7.5 10.5 12 7"/></svg>
+              </div>
+              <span class="eyebrow">02 &bull; Motion &amp; Grit</span>
+              <h3>Trails, Turf &amp; Concrete</h3>
+              <p>
+                From fast-paced 5-a-side soccer matches on neighborhood pitches to winding ridge
+                bike trails and late-afternoon mini-ramp skate sessions, staying active is how I
+                clear my head and earn every post-game meal.
+              </p>
+            </div>
+
+            <div class="zine-box">
+              <div class="zine-box-title">
+                <span>Weekend Rotation</span>
+                <span>GEAR LOG</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-pill">
+                  <strong>18 km</strong>
+                  <span>Ridge Trail Ride</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>5 v 5</strong>
+                  <span>Twilight Turf Match</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>8.25"</strong>
+                  <span>Maple Cruiser Deck</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>100%</strong>
+                  <span>Good Vibes Only</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: FOOD -->
+          <article id="food" class="interest-card">
+            <div>
+              <div class="card-icon-badge" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              </div>
+              <span class="eyebrow">03 &bull; Flavor &amp; Fuel</span>
+              <h3>Picnics &amp; Street Trucks</h3>
+              <p>
+                Good food tastes twice as great outside. Give me a checkered picnic blanket loaded
+                with warm crusty sourdough, orchard fruit, and a row of sizzling food trucks serving
+                smoky street tacos and fresh agua fresca.
+              </p>
+            </div>
+
+            <div class="zine-box">
+              <div class="zine-box-title">
+                <span>Craving Board</span>
+                <span>MUST-TRY</span>
+              </div>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <span>Crusty Country Baguette</span>
+                  <span class="menu-dots"></span>
+                  <span class="menu-badge">Picnic</span>
+                </li>
+                <li class="menu-item">
+                  <span>Charred Al Pastor Tacos</span>
+                  <span class="menu-dots"></span>
+                  <span class="menu-badge">Truck #2</span>
+                </li>
+                <li class="menu-item">
+                  <span>Orchard Peach Galette</span>
+                  <span class="menu-dots"></span>
+                  <span class="menu-badge">Sweet</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FULL-WIDTH PANORAMA SHOWCASE
+         ====================================================================== -->
+    <section id="vibe" class="panorama-section">
+      <div class="container">
+        <div class="panorama-card">
+          <div class="panorama-image-wrap">
+            <img
+              src="Cat_looking_over_landscape_6baaf5a9.jpg"
+              alt="Sunset cliff panorama showing a cat overlooking a winding river valley with a music stage, skate ramp, soccer pitch, cycling paths, and food trucks."
+            />
+          </div>
+
+          <div class="panorama-content">
+            <div>
+              <span class="eyebrow" style="color: #18233A;">The Golden Hour Blueprint</span>
+              <h2 class="display-title">From Cliffside Riff to Valley Feast</h2>
+              <p>
+                Imagine one single valley where every trail leads somewhere worth stopping:
+                start on the ridge with a skateboard and a thermos, coast down past the riverside
+                stage just as the headline set kicks off, and end the night where the food truck
+                string lights glow against the dusk.
+              </p>
+            </div>
+
+            <div class="itinerary-steps">
+              <div class="step-row">
+                <span class="step-time">4:30 PM</span>
+                <div class="step-text">
+                  <strong>Half-Pipe &amp; Pitch Warmup</strong>
+                  <span>Drop into the concrete bowl or join a quick pickup match by the river.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-time">6:15 PM</span>
+                <div class="step-text">
+                  <strong>Food Truck Alley Refuel</strong>
+                  <span>Grab warm flatbreads, street skewers, and orchard cider before the rush.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-time">7:45 PM</span>
+                <div class="step-text">
+                  <strong>Sunset Acoustic Encore</strong>
+                  <span>Unroll the picnic blanket on the hillside as the sun dips behind the peaks.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER & COMMUNITY HANGOUT SIGN-UP
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-mascot">
+          <img
+            src="Cat_mascot_character_full_body_f2c5d417.jpg"
+            alt="Full-body orange tabby cat mascot waving on a deep navy background."
+          />
+        </div>
+
+        <div class="footer-cta">
+          <span class="eyebrow eyebrow--coral">Join the Zine Club</span>
+          <h2>Swap playlists, trails &amp; secret taco spots.</h2>
+          <p>
+            Drop your email to get monthly acoustic mixtapes, weekend ride routes, and local
+            street-food finds—zero spam, just pure weekend inspiration.
+          </p>
+
+          <form class="signup-form" id="zineForm" novalidate>
+            <label for="emailInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
+            <input
+              type="email"
+              id="emailInput"
+              class="signup-input"
+              placeholder="you@valleyclub.com"
+              required
+            />
+            <button type="submit" class="signup-btn">Count Me In</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="footer-links-col">
+          <h3>Quick Jump</h3>
+          <ul class="footer-links-list">
+            <li><a href="#top">Back to Top &uarr;</a></li>
+            <li><a href="#about">About the Mascot</a></li>
+            <li><a href="#music">Music &amp; Playlists</a></li>
+            <li><a href="#sports">Sports &amp; Trails</a></li>
+            <li><a href="#food">Food &amp; Picnics</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Printed in Cream, Navy &amp; Coral &bull; Personal Interest Showcase</span>
+        <span>Crafted for lovers of Music, Sports &amp; Good Food</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight inline script for friendly form confirmation (no alert() boxes) -->
+  <script>
+    document.getElementById('zineForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const input = document.getElementById('emailInput');
+      const feedback = document.getElementById('formFeedback');
+      const email = input.value.trim();
+
+      if (!email || !email.includes('@')) {
+        feedback.textContent = 'Please enter a valid email address so we can send the mixtape!';
+        return;
+      }
+
+      feedback.textContent = 'You are on the list! Keep an eye on ' + email + ' for the next issue.';
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
